@@ -63,7 +63,7 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         - `myapp://product/id/348764`
         - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
 
-    ??? note "Open Product List Page (Vtex categories / Wake hotsites)"
+    ??? note "Open Product List Page"
 
         `prefix`://category/`path_to_category`**?**filter=`filters`**&**order=`list_order`
 
@@ -327,7 +327,7 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         - `myapp://product/id/348764`
         - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
 
-    ??? note "Open Product List Page (Vtex categories / Wake hotsites)"
+    ??? note "Open Product List Page"
 
         `prefix`://category/`path_to_category`**?**filter=`filters`**&**order=`list_order`
 
@@ -540,9 +540,9 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         - `myapp://product/id/348764`
         - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
 
-    ??? note "Open Product List Page (Vtex categories / Wake hotsites)"
+    ??? note "Open Product List Page"
 
-        `prefix`://category/`path_to_category`**?**filter=`filters`**&**order=`list_order`
+        `prefix`://collection/`path_to_category`**?**filter=`filters`**&**order=`list_order`
 
         **Where:**
 
@@ -576,14 +576,11 @@ Global actions are available on every platform. The **Vtex** tab also includes t
 
         > WARNING: We recommend that you encode filters to ensure that special characters will be recognized correctly. Example: "{"color": "black"}" should be sent as "%7B%22color%22%3A%20%22black%22%7D". To encode a content use a lib or website like [urlencoder.org](https://www.urlencoder.org/){:target="_blank"}
 
-        > INFO: In apps using Wake Commerce system you can just copy-paste the filters from your website. Example: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
-
         **Examples:**
 
-        - `myapp://category/male`
-        - `myapp://category/female/jeans`
-        - `myapp://category/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
-        - `myapp://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`    (Wake Commerce)
+        - `myapp://collection/male`
+        - `myapp://collection/female/jeans`
+        - `myapp://collection/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
 
     ??? note "Open Search"
 
