@@ -324,8 +324,6 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         <br>
         `product_slug` = slug do produto à ser aberto (você pode obter na url de seu site)
 
-        > VTEX: A URL das páginas de produto em sites Vtex normalmente terminam com "/p". Você precisa remove-lo pois ele não faz parte do slug.
-
         **Exemplos:**
 
         - `myapp://product/id/348764`
@@ -539,8 +537,6 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         `product_id` = id do produto à ser aberto (você deve usar o id do produto e não sku ou variação)
         <br>
         `product_slug` = slug do produto à ser aberto (você pode obter na url de seu site)
-
-        > VTEX: A URL das páginas de produto em sites Vtex normalmente terminam com "/p". Você precisa remove-lo pois ele não faz parte do slug.
 
         **Exemplos:**
 

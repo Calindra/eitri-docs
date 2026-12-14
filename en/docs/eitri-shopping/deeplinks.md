@@ -322,8 +322,6 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         <br>
         `product_slug` = product slug to open (you can get it from your vtex website for example)
 
-        > VTEX: Websites product pages url usually ends with "/p". You need to remove it since it's not part of product slug.
-
         **Examples:**
 
         - `myapp://product/id/348764`
@@ -536,8 +534,6 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         `product_id` = product id to open (you should use product id, not sku id)
         <br>
         `product_slug` = product slug to open (you can get it from your vtex website for example)
-
-        > VTEX: Websites product pages url usually ends with "/p". You need to remove it since it's not part of product slug.
 
         **Examples:**
 
