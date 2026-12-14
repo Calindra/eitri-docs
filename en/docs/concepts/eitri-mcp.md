@@ -57,7 +57,7 @@ The server comes preconfigured in the [Eitri Coding](eitri-coding.md) plugin, an
 
 Every tool that changes something in the Console follows the same rules:
 
-- **Preview before applying.** The first call never writes: it returns a preview (the config diff, the version that will be replaced, slugs already in use). The write only happens on a second call with `confirm: true`, after you approve.
+- **Preview before applying.** The first call never writes: it returns a preview (the config diff, the version that will be replaced, slugs already in use). The write only happens on a second call with `confirm: true`, after you approve. If the config changes between the preview and the confirmation (for example, someone edited it in the Console), nothing is written and a new preview is shown.
 - **Protected production.** Changing the config, aliases, or revisions of a production environment, publishing the global CSS of an app that has production, or starting a build on the production channel requires one more explicit authorization (`allowProduction: true`).
 - **Secret scan.** Before writing a remote config, the preview flags values that look like credentials (`possibleLeaks`), to avoid exposing secrets in a config the app reads on the client.
 - **No deletes.** There are no tools to delete organizations, applications, environments, or mini-apps. Removals are still done in the Console.
@@ -82,7 +82,7 @@ Every tool that changes something in the Console follows the same rules:
 | `list_environments` | An application's environments. |
 | `get_environment_config` | An environment's remote config, with its history. |
 | `create_environment` | Creates an environment, optionally with an initial config. |
-| `update_environment_config` | Changes the remote config. With `merge: true`, only the keys sent change (and `null` removes a key). |
+| `update_environment_config` | Changes the remote config. With `merge: true`, only the keys sent change (and `null` removes a key). The confirmation only applies to the same config the preview showed. |
 | `restore_environment_config` | Restores a version from the config history. |
 
 ### Themes
@@ -101,7 +101,7 @@ Every tool that changes something in the Console follows the same rules:
 | --- | --- |
 | `list_eitri_apps` | An application's mini-apps (Eitri-Apps): id, slug, title, and public key. |
 | `create_eitri_apps` | Creates mini-apps and the group that ties them together. The preview flags slugs already in use; with `resume: true`, it resumes an interrupted creation. |
-| `set_slug_aliases` | Adds slug aliases to an environment (for example, so the template code can open `cart` or `pdp`). |
+| `set_slug_aliases` | Adds or removes slug aliases on an environment (for example, so the template code can open `cart` or `pdp`). The preview warns when an alias would point at two mini-apps. |
 | `list_revisions` | Newest revisions of a mini-app or of the whole application, with the environments each one is published in. |
 | `list_published_revisions` | What an environment is serving. |
 | `publish_revision` | Publishes a revision pushed with `eitri push-version` to an environment, showing the version it replaces. |
@@ -131,7 +131,7 @@ Every tool that changes something in the Console follows the same rules:
 | Tool | What it does |
 | --- | --- |
 | `list_prod_errors` | Production runtime errors of an application's mini-apps, filterable by period, mini-app, and crashes. |
-| `resume_prod_errors` | Errors grouped and counted over a period. |
+| `summary_prod_errors` | An application's errors over a period, grouped by mini-app with a count for each. Available to members of the application's organization. |
 | `daily_error_report` | An organization's errors per day, broken down by mini-app. |
 
 ### Administration
@@ -175,5 +175,6 @@ Which production errors happened most in the My Store app last week?
 | --- | --- |
 | "Your Eitri connection is no longer valid" | The credential was revoked or expired. Remove and re-add the connector (in Claude Code, `/mcp` → the server → **Authenticate**). |
 | A tool does not show up | It is restricted to platform administrators, or your client has not reloaded the tool list after an update. |
-| `403` when creating mini-apps, aliases, or config, or when publishing | You are not a member of the application's organization. Ask an organization administrator for access. |
+| `403` when creating mini-apps, aliases, or config, when publishing, or when reading errors | You are not a member of the application's organization, or your role there does not allow the action. Ask an organization administrator for access. There is no need to reconnect. |
+| "The config changed since the preview" | Someone changed the config after the preview. Review the new preview and confirm again. |
 | The preview flags `possibleLeaks` | A value looks like a secret. Make sure it can live on the client before applying; the app reads the remote config. |
