@@ -211,8 +211,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
         **Exemplos:**
 
-        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2terms`
-        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2privacy`
+        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
+        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
 
     ??? note "Abrir Favoritos"
 
@@ -476,8 +476,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
         **Exemplos:**
 
-        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2terms`
-        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2privacy`
+        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
+        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
 
     ??? note "Abrir Favoritos"
 
@@ -690,8 +690,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
         **Exemplos:**
 
-        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2terms`
-        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2privacy`
+        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
+        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
 
     ??? note "Abrir Favoritos"
 
