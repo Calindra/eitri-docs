@@ -37,7 +37,7 @@ Deeplinks may have different structures based on what they do but they have basi
 
 ### Supported actions by platform
 
-Global actions are available on every platform. The **Vtex** tab also includes the Vtex exclusive actions.
+Deeplink actions available for each platform.
 
 === "Vtex"
 

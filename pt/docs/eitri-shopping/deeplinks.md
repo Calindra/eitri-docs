@@ -38,7 +38,7 @@ A estrutura dos deeplinks pode variar de acordo com a finalidade, mas de maneira
 
 ### Ações suportadas por plataforma
 
-As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** inclui também as ações exclusivas da Vtex.
+Ações de deeplinks disponíveis para cada plataforma.
 
 === "Vtex"
 
