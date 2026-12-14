@@ -529,7 +529,6 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         <br>or<br>
         `prefixo`://product/slug/`product_slug`
 
-
         Onde:
 
         `prefixo` = prefixo utilizado pelo seu app
@@ -545,90 +544,35 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
     ??? note "Abrir Vitrine"
 
-        `prefixo`://collection/`caminho_da_categoria`**?**filter=`filtros`**&**order=`ordenação`
+        `prefixo`://collection/`caminho_da_categoria`
 
         **Onde:**
 
         `prefixo` = prefixo utilizado pelo seu app
         <br>
         `caminho_da_categoria` = caminho completo para a categirua (exemplo: female/jeans)
-        <br>
-        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
-        <br>
-        `ordenação` *(opcional)* = ordem para exibição dos itens
-
-        **Opções de ordenação:**
-
-        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
-        <br>
-        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
-        <br>
-        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
-        <br>
-        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
-        <br>
-        **OrderByNameDESC:** **Ordem alfabética de Z-A**
-        <br>
-        **OrderByNameASC:** **Ordem alfabética de A-Z**
-        <br>
-        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
-        <br>
-        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
-        <br>
-        **OrderByScoreDESC:** **Melhor pontuação primeiro**
-
-        > ATENÇÃO: Recomendamos que você faça um uri encode nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "{"cor": "preta"}" deve ser enviado como "%7B%22cor%22%3A%20%22preta%22%7D". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
-
 
         **Exemplos:**
 
         - `myapp://collection/male`
         - `myapp://collection/female/jeans`
-        - `myapp://collection/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
 
     ??? note "Abrir Busca"
 
-        `prefixo`://search/`termo_buscado`**?**filter=`filtros`**&**order=`ordenação`
+        `prefixo`://search/`termo_buscado`
 
         **Onde:**
 
         `prefixo` = prefixo utilizado pelo seu app
         <br>
         `termo_buscado` = termo(s) que será buscado(s)
-        <br>
-        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
-        <br>
-        `ordenação` *(opcional)* = ordem para exibição dos itens
 
-        **Opções de ordenação:**
-
-        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
-        <br>
-        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
-        <br>
-        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
-        <br>
-        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
-        <br>
-        **OrderByNameDESC:** **Ordem alfabética de Z-A**
-        <br>
-        **OrderByNameASC:** **Ordem alfabética de A-Z**
-        <br>
-        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
-        <br>
-        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
-        <br>
-        **OrderByScoreDESC:** **Melhor pontuação primeiro**
-
-        > ATENÇÃO: Recomendamos que você faça um uri encode nos termos buscados e nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "jeans masculino" deve ser enviado como "jeans%20masculino". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
-
-        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos termos buscados para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "jeans masculino" deve ser enviado como "jeans%20masculino". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
 
         **Exemplos:**
 
         - `myapp://search/shirts`
         - `myapp://search/leather%20jackets`
-        - `myapp://search/kids%eletronic%20toys?filter=%7B%22age%22%3A%20%2210-12%22%7D&order=OrderByReleaseDateDESC`
 
     ??? note "Abrir Carrinho"
 
