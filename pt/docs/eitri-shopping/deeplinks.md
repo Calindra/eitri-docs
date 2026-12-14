@@ -195,6 +195,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
         - `myapp://home`
 
+        > INFO: Para abrir a home, também é possível disparar um push sem declarar um deeplink de destino. Por padrão, isso faz o app abrir na home.
+
     ??? note "Abrir Browser/URL"
 
         `prefixo`://webview/inapp/`url`
@@ -460,6 +462,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
         - `myapp://home`
 
+        > INFO: Para abrir a home, também é possível disparar um push sem declarar um deeplink de destino. Por padrão, isso faz o app abrir na home.
+
     ??? note "Abrir Browser/URL"
 
         `prefixo`://webview/inapp/`url`
@@ -614,6 +618,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         **Exemplos:**
 
         - `myapp://home`
+
+        > INFO: Para abrir a home, também é possível disparar um push sem declarar um deeplink de destino. Por padrão, isso faz o app abrir na home.
 
     ??? note "Abrir Browser/URL"
 

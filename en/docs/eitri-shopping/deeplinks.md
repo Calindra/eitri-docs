@@ -194,6 +194,8 @@ Global actions are available on every platform. The **Vtex** tab also includes t
 
         - `myapp://home`
 
+        > INFO: To open the home, you can also send a push notification without declaring a destination deeplink. By default, this opens the app on the home.
+
     ??? note "Open Browser/URL"
 
         `prefix`://webview/inapp/`url`
@@ -458,6 +460,8 @@ Global actions are available on every platform. The **Vtex** tab also includes t
 
         - `myapp://home`
 
+        > INFO: To open the home, you can also send a push notification without declaring a destination deeplink. By default, this opens the app on the home.
+
     ??? note "Open Browser/URL"
 
         `prefix`://webview/inapp/`url`
@@ -611,6 +615,8 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         **Examples:**
 
         - `myapp://home`
+
+        > INFO: To open the home, you can also send a push notification without declaring a destination deeplink. By default, this opens the app on the home.
 
     ??? note "Open Browser/URL"
 
