@@ -26,7 +26,7 @@ To use deeplinks with Eitri you will need:
 Deeplinks that use an specific opening protocol to open your app in user's device.
 
 **Example:**
-`myapp://category/female/jeans`
+`myapp://product/slug/short-jeans-black-p`
 
 ### Structure
 
