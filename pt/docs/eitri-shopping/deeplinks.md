@@ -26,19 +26,19 @@ Para usar deeplinks com Eitri você vai precisar:
 Deeplinks tradicionais utilizam um protocolo específico para abrir o app no dispositivo do usuário. 
 
 **Exemplo:**
-`myapp://category/female/jeans`
+`myapp://product/slug/short-jeans-black-p`
 
 
 ### Estrutura
 
 A estrutura dos deeplinks pode variar de acordo com a finalidade, mas de maneira geral ela contem 3 partes:
 
-`prefixo`://`ação`?`params`
+`prefixo`://`ação`?`parametros`
 
 
 ### Ações suportadas por plataforma
 
-As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** inclui também as ações exclusivas da Vtex.
+Ações de deeplinks disponíveis para cada plataforma.
 
 === "Vtex"
 
@@ -194,6 +194,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         **Exemplos:**
 
         - `myapp://home`
+
+        > INFO: Para abrir a home, também é possível disparar um push sem declarar um deeplink de destino. Por padrão, isso faz o app abrir na home.
 
     ??? note "Abrir Browser/URL"
 
@@ -460,6 +462,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
 
         - `myapp://home`
 
+        > INFO: Para abrir a home, também é possível disparar um push sem declarar um deeplink de destino. Por padrão, isso faz o app abrir na home.
+
     ??? note "Abrir Browser/URL"
 
         `prefixo`://webview/inapp/`url`
@@ -614,6 +618,8 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         **Exemplos:**
 
         - `myapp://home`
+
+        > INFO: Para abrir a home, também é possível disparar um push sem declarar um deeplink de destino. Por padrão, isso faz o app abrir na home.
 
     ??? note "Abrir Browser/URL"
 

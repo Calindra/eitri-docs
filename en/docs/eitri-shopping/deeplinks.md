@@ -26,7 +26,7 @@ To use deeplinks with Eitri you will need:
 Deeplinks that use an specific opening protocol to open your app in user's device.
 
 **Example:**
-`myapp://category/female/jeans`
+`myapp://product/slug/short-jeans-black-p`
 
 ### Structure
 
@@ -37,7 +37,7 @@ Deeplinks may have different structures based on what they do but they have basi
 
 ### Supported actions by platform
 
-Global actions are available on every platform. The **Vtex** tab also includes the Vtex exclusive actions.
+Deeplink actions available for each platform.
 
 === "Vtex"
 
@@ -193,6 +193,8 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         **Examples:**
 
         - `myapp://home`
+
+        > INFO: To open the home, you can also send a push notification without declaring a destination deeplink. By default, this opens the app on the home.
 
     ??? note "Open Browser/URL"
 
@@ -458,6 +460,8 @@ Global actions are available on every platform. The **Vtex** tab also includes t
 
         - `myapp://home`
 
+        > INFO: To open the home, you can also send a push notification without declaring a destination deeplink. By default, this opens the app on the home.
+
     ??? note "Open Browser/URL"
 
         `prefix`://webview/inapp/`url`
@@ -611,6 +615,8 @@ Global actions are available on every platform. The **Vtex** tab also includes t
         **Examples:**
 
         - `myapp://home`
+
+        > INFO: To open the home, you can also send a push notification without declaring a destination deeplink. By default, this opens the app on the home.
 
     ??? note "Open Browser/URL"
 
