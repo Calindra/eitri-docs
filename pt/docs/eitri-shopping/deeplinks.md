@@ -690,48 +690,6 @@ As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** i
         - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
         - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
 
-    ??? note "Abrir Favoritos"
-
-        `prefixo`://account/favorites
-
-        **Onde:**
-
-        `prefixo` = prefixo usado pelo seu app
-
-        **Examplos:**
-
-        - `myapp://account/favorites`
-
-    ??? note "Abrir Meus Pedidos"
-
-        `prefixo`://account/orderlist
-
-        **Onde:**
-
-        `prefixo` = prefixo usado pelo seu app
-
-        **Examplos:**
-
-        - `myapp://account/orderlist`
-
-    ??? note "Abrir Páginas da Conta (Favoritos, Pedidos e outras)"
-
-        As páginas do módulo de conta podem ser abertas usando os enums listados em seu módulo/eitri-app de account. Para saber a lista completa de enums disponíveis para seu app, consulte seu time de desenvolvimento. 
-
-        `prefixo`://account/`page_enum`
-
-        **Onde:**
-
-        `prefixo` = prefixo utilizado pelo seu app
-        <br>
-        `page_enum` = enum listado no seu módulo/eitri-app de account
-
-        **Examplos:**
-
-        - `myapp://account/about_us`
-        - `myapp://account/our_stores`
-        - `myapp://account/policies`
-
 
 ## App Link (Android) / Universal Link (iOS)
 
