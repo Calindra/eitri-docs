@@ -57,7 +57,7 @@ O servidor já vem configurado no plugin [Eitri Coding](eitri-coding.md) e é el
 
 Toda ferramenta que altera algo no Console segue as mesmas regras:
 
-- **Prévia antes de aplicar.** A primeira chamada nunca escreve: ela devolve uma prévia (o diff da configuração, a versão que será substituída, os slugs que já existem). A escrita só acontece em uma segunda chamada com `confirm: true`, depois que você aprova.
+- **Prévia antes de aplicar.** A primeira chamada nunca escreve: ela devolve uma prévia (o diff da configuração, a versão que será substituída, os slugs que já existem). A escrita só acontece em uma segunda chamada com `confirm: true`, depois que você aprova. Se a configuração mudar entre a prévia e a confirmação (por exemplo, alguém editou no Console), nada é gravado e uma nova prévia é mostrada.
 - **Produção protegida.** Alterar a configuração, os aliases ou as revisões de um ambiente de produção, publicar o CSS global de um app com produção ou iniciar um build no canal de produção exige uma autorização explícita a mais (`allowProduction: true`).
 - **Busca por segredos.** Antes de gravar uma configuração remota, a prévia aponta valores que parecem credenciais (`possibleLeaks`), para evitar expor segredos em um config que o app lê no cliente.
 - **Sem exclusão.** Não há ferramentas para apagar organizações, aplicações, ambientes ou mini-apps. Remoções continuam sendo feitas pelo Console.
@@ -82,7 +82,7 @@ Toda ferramenta que altera algo no Console segue as mesmas regras:
 | `list_environments` | Ambientes de uma aplicação. |
 | `get_environment_config` | Configuração remota de um ambiente, com o histórico. |
 | `create_environment` | Cria um ambiente, opcionalmente com uma configuração inicial. |
-| `update_environment_config` | Altera a configuração remota. Com `merge: true`, só as chaves enviadas mudam (e `null` remove uma chave). |
+| `update_environment_config` | Altera a configuração remota. Com `merge: true`, só as chaves enviadas mudam (e `null` remove uma chave). A confirmação só é aplicada sobre a mesma configuração da prévia. |
 | `restore_environment_config` | Restaura uma versão do histórico de configuração. |
 
 ### Temas
@@ -101,7 +101,7 @@ Toda ferramenta que altera algo no Console segue as mesmas regras:
 | --- | --- |
 | `list_eitri_apps` | Mini-apps (Eitri-Apps) de uma aplicação: id, slug, título e chave pública. |
 | `create_eitri_apps` | Cria mini-apps e o grupo que os une. A prévia aponta slugs já em uso; com `resume: true`, retoma uma criação interrompida. |
-| `set_slug_aliases` | Adiciona aliases de slug em um ambiente (por exemplo, para o código do template abrir `cart` ou `pdp`). |
+| `set_slug_aliases` | Adiciona ou remove aliases de slug em um ambiente (por exemplo, para o código do template abrir `cart` ou `pdp`). A prévia avisa quando um alias passaria a apontar para dois mini-apps. |
 | `list_revisions` | Revisões mais recentes de um mini-app ou de toda a aplicação, com os ambientes em que cada uma está publicada. |
 | `list_published_revisions` | O que um ambiente está servindo. |
 | `publish_revision` | Publica uma revisão enviada com `eitri push-version` em um ambiente, mostrando a versão que será substituída. |
@@ -131,7 +131,7 @@ Toda ferramenta que altera algo no Console segue as mesmas regras:
 | Ferramenta | O que faz |
 | --- | --- |
 | `list_prod_errors` | Erros de runtime em produção dos mini-apps de uma aplicação, com filtros por período, mini-app e crashes. |
-| `resume_prod_errors` | Erros agrupados e contados em um período. |
+| `summary_prod_errors` | Erros de um período agrupados por mini-app, com a contagem de cada um. Disponível para membros da organização da aplicação. |
 | `daily_error_report` | Total de erros por dia de uma organização, com a divisão por mini-app. |
 
 ### Administração
@@ -175,5 +175,6 @@ Quais erros de produção mais aconteceram no app Minha Loja na última semana?
 | --- | --- |
 | "Your Eitri connection is no longer valid" | A credencial foi revogada ou expirou. Remova e adicione o conector de novo (no Claude Code, `/mcp` → o servidor → **Authenticate**). |
 | Uma ferramenta não aparece | Ela é restrita a administradores da plataforma, ou o seu cliente ainda não recarregou a lista de ferramentas depois de uma atualização. |
-| `403` ao criar mini-apps, aliases, configuração ou ao publicar | Você não é membro da organização da aplicação. Peça acesso a um administrador da organização. |
+| `403` ao criar mini-apps, aliases, configuração, ao publicar ou ao consultar erros | Você não é membro da organização da aplicação, ou o seu papel nela não permite a ação. Peça acesso a um administrador da organização. Não é preciso reconectar. |
+| "The config changed since the preview" | Alguém alterou a configuração depois da prévia. Revise a nova prévia e confirme de novo. |
 | A prévia aponta `possibleLeaks` | Um valor parece um segredo. Confirme que ele pode ficar no cliente antes de aplicar; a configuração remota é lida pelo app. |
