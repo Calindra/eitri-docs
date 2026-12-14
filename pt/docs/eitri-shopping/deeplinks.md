@@ -36,306 +36,704 @@ A estrutura dos deeplinks pode variar de acordo com a finalidade, mas de maneira
 `prefixo`://`ação`?`params`
 
 
-### Ações globais suportadas
+### Ações suportadas por plataforma
 
-Eitri App Shopping suporta as seguintes ações em deeplinks por padrão:
+As ações globais estão disponíveis em todas as plataformas. A aba **Vtex** inclui também as ações exclusivas da Vtex.
 
-??? note "Abrir Produto"
+=== "Vtex"
 
-    ### Abrir Produto
+    ??? note "Abrir Produto"
 
-    `prefixo`://product/id/`product_id`
-    <br>or<br>
-    `prefixo`://product/slug/`product_slug`
+        `prefixo`://product/id/`product_id`
+        <br>or<br>
+        `prefixo`://product/slug/`product_slug`
 
 
-    Onde:
+        Onde:
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `product_id` = id do produto à ser aberto (você deve usar o id do produto e não sku ou variação)
-    <br>
-    `product_slug` = slug do produto à ser aberto (você pode obter na url de seu site)
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `product_id` = id do produto à ser aberto (você deve usar o id do produto e não sku ou variação)
+        <br>
+        `product_slug` = slug do produto à ser aberto (você pode obter na url de seu site)
 
-    > VTEX: A URL das páginas de produto em sites Vtex normalmente terminam com "/p". Você precisa remove-lo pois ele não faz parte do slug.
+        > VTEX: A URL das páginas de produto em sites Vtex normalmente terminam com "/p". Você precisa remove-lo pois ele não faz parte do slug.
 
-    **Exemplos:**
+        **Exemplos:**
 
-    - `myapp://product/id/348764`
-    - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
+        - `myapp://product/id/348764`
+        - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
 
+    ??? note "Abrir Vitrine (PLP) (Categorias Vtex / Hotsites Wake)"
 
-??? note "Abrir Vitrine (PLP) (Categorias Vtex / Hotsites Wake)"
+        `prefixo`://category/`caminho_da_categoria`**?**filter=`filtros`**&**order=`ordenação`
 
-    ### Abrir Vitrine (PLP)
+        **Onde:**
 
-    `prefixo`://category/`caminho_da_categoria`**?**filter=`filtros`**&**order=`ordenação`
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `caminho_da_categoria` = caminho completo para a categirua (exemplo: female/jeans)
+        <br>
+        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
 
-    **Onde:**
+        **Opções de ordenação:**
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `caminho_da_categoria` = caminho completo para a categirua (exemplo: female/jeans)
-    <br>
-    `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
-    <br>
-    `ordenação` *(opcional)* = ordem para exibição dos itens
+        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
+        <br>
+        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
 
-    **Opções de ordenação:**
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "{"cor": "preta"}" deve ser enviado como "%7B%22cor%22%3A%20%22preta%22%7D". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
 
-    **OrderByPriceDESC:** **Preço mais ALTO primeiro**
-    <br>
-    **OrderByPriceASC:** **Preço mais BAIXO primeiro**
-    <br>
-    **OrderByTopSaleDESC:** **Mais vendidos primeiro**
-    <br>
-    **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
-    <br>
-    **OrderByNameDESC:** **Ordem alfabética de Z-A**
-    <br>
-    **OrderByNameASC:** **Ordem alfabética de A-Z**
-    <br>
-    **OrderByReleaseDateDESC:** **Mais recentes primeiro**
-    <br>
-    **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
-    <br>
-    **OrderByScoreDESC:** **Melhor pontuação primeiro**
+        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
 
-    > ATENÇÃO: Recomendamos que você faça um uri encode nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "{"cor": "preta"}" deve ser enviado como "%7B%22cor%22%3A%20%22preta%22%7D". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
 
-    > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+        **Exemplos:**
 
-       
-    **Exemplos:**
+        - `myapp://category/male`
+        - `myapp://category/female/jeans`
+        - `myapp://category/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
+        - `myapp://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`    (Wake Commerce)
 
-    - `myapp://category/male`
-    - `myapp://category/female/jeans`
-    - `myapp://category/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
-    - `myapp://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`    (Wake Commerce)
+    ??? note "Abrir Busca"
 
+        `prefixo`://search/`termo_buscado`**?**filter=`filtros`**&**order=`ordenação`
 
+        **Onde:**
 
-??? note "Abrir Busca"
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `termo_buscado` = termo(s) que será buscado(s)
+        <br>
+        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
 
-    ### Abrir Busca
+        **Opções de ordenação:**
 
-    `prefixo`://search/`termo_buscado`**?**filter=`filtros`**&**order=`ordenação`
+        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
+        <br>
+        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
 
-    **Onde:**
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos termos buscados e nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "jeans masculino" deve ser enviado como "jeans%20masculino". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `termo_buscado` = termo(s) que será buscado(s)
-    <br>
-    `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
-    <br>
-    `ordenação` *(opcional)* = ordem para exibição dos itens
+        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
 
-    **Opções de ordenação:**
+        **Exemplos:**
 
-    **OrderByPriceDESC:** **Preço mais ALTO primeiro**
-    <br>
-    **OrderByPriceASC:** **Preço mais BAIXO primeiro**
-    <br>
-    **OrderByTopSaleDESC:** **Mais vendidos primeiro**
-    <br>
-    **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
-    <br>
-    **OrderByNameDESC:** **Ordem alfabética de Z-A**
-    <br>
-    **OrderByNameASC:** **Ordem alfabética de A-Z**
-    <br>
-    **OrderByReleaseDateDESC:** **Mais recentes primeiro**
-    <br>
-    **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
-    <br>
-    **OrderByScoreDESC:** **Melhor pontuação primeiro**
+        - `myapp://search/shirts`
+        - `myapp://search/leather%20jackets`
+        - `myapp://search/kids%eletronic%20toys?filter=%7B%22age%22%3A%20%2210-12%22%7D&order=OrderByReleaseDateDESC`
 
-    > ATENÇÃO: Recomendamos que você faça um uri encode nos termos buscados e nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "jeans masculino" deve ser enviado como "jeans%20masculino". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+    ??? note "Abrir Carrinho"
 
-    > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+        `prefixo`://cart/`cart_id`
 
-    **Exemplos:**
+        **Onde:**
 
-    - `myapp://search/shirts`
-    - `myapp://search/leather%20jackets`
-    - `myapp://search/kids%eletronic%20toys?filter=%7B%22age%22%3A%20%2210-12%22%7D&order=OrderByReleaseDateDESC`
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `cart_id` *(opcional)* = id de um carrinho específico. Quando utilizado, carrega um carrinho específico ao invés do carrinho atual do usuário.
 
+        > ATENÇÃO: Ao usar um cart_id o carrinho atual do usuário poderá ser substituido pelo carrinho que será aberto **SOBRESCREVENDO** os itens anteriores.
 
+        **Exemplos:**
 
-??? note "Abrir Carrinho"
+        - `myapp://cart`
+        - `myapp://cart/364265434904`
 
-    ### Abrir Carrinho
+    ??? note "Abrir Perfil"
 
-    `prefixo`://cart/`cart_id`
+        `prefixo`://account
 
-    **Onde:**
+        **Onde:**
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `cart_id` *(opcional)* = id de um carrinho específico. Quando utilizado, carrega um carrinho específico ao invés do carrinho atual do usuário.
+        `prefixo` = prefixo utilizado pelo seu app
 
-    > ATENÇÃO: Ao usar um cart_id o carrinho atual do usuário poderá ser substituido pelo carrinho que será aberto **SOBRESCREVENDO** os itens anteriores.
+        **Exemplos:**
 
-    **Exemplos:**
+        - `myapp://account`
 
-    - `myapp://cart`
-    - `myapp://cart/364265434904`
+    ??? note "Abrir Home"
 
+        `prefixo`://home
 
-??? note "Abrir Perfil"
+        **Onde:**
 
-    ### Abrir Perfil
-    
-    `prefixo`://account
+        `prefixo` = prefixo utilizado pelo seu app
 
-    **Onde:**
+        **Exemplos:**
 
-    `prefixo` = prefixo utilizado pelo seu app
+        - `myapp://home`
 
-    **Exemplos:**
+    ??? note "Abrir Browser/URL"
 
-    - `myapp://account`
+        `prefixo`://webview/inapp/`url`
 
-??? note "Abrir Home"
+        **Onde:**
 
-    ### Abrir Home
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `url` = endereço a ser aberto
+        <br>
+        `inapp` *(optional)* = se utilizado, irá abrir a URL dentro da webview interna do app ao invés de chamar um browser externo
 
-    `prefixo`://home
+        > Recomandamos que você use encode uri na URL para garantir que caracteres especiais sejam lidos corretamente. Exemplo: "https://www.mywebsite.com.br/male/shirts" deve ser passado como "https%3A%2F%2Fwww.mywebsite.com.br%2Fmale%2Fshirts". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
 
-    **Onde:**
+        **Exemplos:**
 
-    `prefixo` = prefixo utilizado pelo seu app
+        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
+        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
 
-    **Exemplos:**
+    ??? note "Abrir Favoritos"
 
-    - `myapp://home`
+        `prefixo`://account/favorites
 
-??? note "Abrir Browser/URL"
+        **Onde:**
 
-    ### Abrir Browser/URL
+        `prefixo` = prefixo usado pelo seu app
 
-    `prefixo`://webview/inapp/`url`
+        **Examplos:**
 
-    **Onde:**
+        - `myapp://account/favorites`
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `url` = endereço a ser aberto
-    <br>
-    `inapp` *(optional)* = se utilizado, irá abrir a URL dentro da webview interna do app ao invés de chamar um browser externo
+    ??? note "Abrir Meus Pedidos"
 
-    > Recomandamos que você use encode uri na URL para garantir que caracteres especiais sejam lidos corretamente. Exemplo: "https://www.mywebsite.com.br/male/shirts" deve ser passado como "https%3A%2F%2Fwww.mywebsite.com.br%2Fmale%2Fshirts". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+        `prefixo`://account/orderlist
 
-    **Exemplos:**
+        **Onde:**
 
-    - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2terms`
-    - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2privacy`
+        `prefixo` = prefixo usado pelo seu app
 
-??? note "Abrir Favoritos"
+        **Examplos:**
 
-    ### Abrir Favoritos
+        - `myapp://account/orderlist`
 
-    `prefixo`://account/favorites
+    ??? note "Abrir Páginas da Conta (Favoritos, Pedidos e outras)"
 
-    **Onde:**
+        As páginas do módulo de conta podem ser abertas usando os enums listados em seu módulo/eitri-app de account. Para saber a lista completa de enums disponíveis para seu app, consulte seu time de desenvolvimento. 
 
-    `prefixo` = prefixo usado pelo seu app
+        `prefixo`://account/`page_enum`
 
-    **Examplos:**
+        **Onde:**
 
-    - `myapp://account/favorites`
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `page_enum` = enum listado no seu módulo/eitri-app de account
 
-??? note "Abrir Meus Pedidos"
+        **Examplos:**
 
-    ### Abrir Meus Pedidos
+        - `myapp://account/about_us`
+        - `myapp://account/our_stores`
+        - `myapp://account/policies`
 
-    `prefixo`://account/orderlist
+    ??? note "Abrir Coleção"
 
-    **Onde:**
+        `prefixo`://collection**?**filters=`id_da_coleção`**&**order=`ordenação`
 
-    `prefixo` = prefixo usado pelo seu app
+        **Onde:**
 
-    **Examplos:**
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `id_da_coleção` = id numérico da coleção
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
 
-    - `myapp://account/orderlist`
+        **Opções de ordenação:**
 
-??? note "Abrir Páginas da Conta (Favoritos, Pedidos e outras)"
+        **OrderByPriceDESC:** **Preço mais alto primeiro**
+        <br>
+        **OrderByPriceASC:** **Menor preço primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
 
-    As páginas do módulo de conta podem ser abertas usando os enums listados em seu módulo/eitri-app de account. Para saber a lista completa de enums disponíveis para seu app, consulte seu time de desenvolvimento. 
+        **Exemplos:**
 
-    ### Abrir Páginas da Conta
+        - `myapp://collection?filter=55678&order=OrderByPriceASC`
+        - `myapp://collection?filter=55739&order=OrderByBestDiscountDESC`
 
-    `prefixo`://account/`page_enum`
+    ??? note "Abrir Landing Page"
 
-    **Onde:**
+        `prefixo`://landingpage/`landingpagename`
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `page_enum` = enum listado no seu módulo/eitri-app de account
+        **Onde:**
 
-    **Examplos:**
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `landingpagename` = nome da landing page no cms da vtex (precisa ser o nome exato. Evite caracteres especiais nos nomes de landing page.)
 
-    - `myapp://account/about_us`
-    - `myapp://account/our_stores`
-    - `myapp://account/policies`
+        **Examplos:**
 
-### Ações exclusivas Vtex
+        - `myapp://landingpage/ofertasblackfriday`
 
-??? note "Abrir Coleção"
+=== "Wake"
 
-    ### Abrir Coleção
+    ??? note "Abrir Produto"
 
-    `prefixo`://collection**?**filters=`id_da_coleção`**&**order=`ordenação`
+        `prefixo`://product/id/`product_id`
+        <br>or<br>
+        `prefixo`://product/slug/`product_slug`
 
-    **Onde:**
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `id_da_coleção` = id numérico da coleção
-    <br>
-    `ordenação` *(opcional)* = ordem para exibição dos itens
+        Onde:
 
-    **Opções de ordenação:**
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `product_id` = id do produto à ser aberto (você deve usar o id do produto e não sku ou variação)
+        <br>
+        `product_slug` = slug do produto à ser aberto (você pode obter na url de seu site)
 
-    **OrderByPriceDESC:** **Preço mais alto primeiro**
-    <br>
-    **OrderByPriceASC:** **Menor preço primeiro**
-    <br>
-    **OrderByTopSaleDESC:** **Mais vendidos primeiro**
-    <br>
-    **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
-    <br>
-    **OrderByNameDESC:** **Ordem alfabética de Z-A**
-    <br>
-    **OrderByNameASC:** **Ordem alfabética de A-Z**
-    <br>
-    **OrderByReleaseDateDESC:** **Mais recentes primeiro**
-    <br>
-    **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
-    <br>
-    **OrderByScoreDESC:** **Melhor pontuação primeiro**
+        **Exemplos:**
 
-    **Exemplos:**
+        - `myapp://product/id/348764`
+        - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
 
-    - `myapp://collection?filter=55678&order=OrderByPriceASC`
-    - `myapp://collection?filter=55739&order=OrderByBestDiscountDESC`
+    ??? note "Abrir Vitrine (PLP) (Categorias Vtex / Hotsites Wake)"
 
-??? note "Abrir Landing Page"
+        `prefixo`://category/`caminho_da_categoria`**?**filter=`filtros`**&**order=`ordenação`
 
-    ### Abrir Landing Page
+        **Onde:**
 
-    `prefixo`://landingpage/`landingpagename`
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `caminho_da_categoria` = caminho completo para a categirua (exemplo: female/jeans)
+        <br>
+        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
 
-    **Onde:**
+        **Opções de ordenação:**
 
-    `prefixo` = prefixo utilizado pelo seu app
-    <br>
-    `landingpagename` = nome da landing page no cms da vtex (precisa ser o nome exato. Evite caracteres especiais nos nomes de landing page.)
+        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
+        <br>
+        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
 
-    **Examplos:**
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "{"cor": "preta"}" deve ser enviado como "%7B%22cor%22%3A%20%22preta%22%7D". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
 
-    - `myapp://landingpage/ofertasblackfriday`
+        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+
+
+        **Exemplos:**
+
+        - `myapp://category/male`
+        - `myapp://category/female/jeans`
+        - `myapp://category/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
+        - `myapp://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`    (Wake Commerce)
+
+    ??? note "Abrir Busca"
+
+        `prefixo`://search/`termo_buscado`**?**filter=`filtros`**&**order=`ordenação`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `termo_buscado` = termo(s) que será buscado(s)
+        <br>
+        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
+
+        **Opções de ordenação:**
+
+        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
+        <br>
+        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
+
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos termos buscados e nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "jeans masculino" deve ser enviado como "jeans%20masculino". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+
+        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+
+        **Exemplos:**
+
+        - `myapp://search/shirts`
+        - `myapp://search/leather%20jackets`
+        - `myapp://search/kids%eletronic%20toys?filter=%7B%22age%22%3A%20%2210-12%22%7D&order=OrderByReleaseDateDESC`
+
+    ??? note "Abrir Carrinho"
+
+        `prefixo`://cart/`cart_id`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `cart_id` *(opcional)* = id de um carrinho específico. Quando utilizado, carrega um carrinho específico ao invés do carrinho atual do usuário.
+
+        > ATENÇÃO: Ao usar um cart_id o carrinho atual do usuário poderá ser substituido pelo carrinho que será aberto **SOBRESCREVENDO** os itens anteriores.
+
+        **Exemplos:**
+
+        - `myapp://cart`
+        - `myapp://cart/364265434904`
+
+    ??? note "Abrir Perfil"
+
+        `prefixo`://account
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+
+        **Exemplos:**
+
+        - `myapp://account`
+
+    ??? note "Abrir Home"
+
+        `prefixo`://home
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+
+        **Exemplos:**
+
+        - `myapp://home`
+
+    ??? note "Abrir Browser/URL"
+
+        `prefixo`://webview/inapp/`url`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `url` = endereço a ser aberto
+        <br>
+        `inapp` *(optional)* = se utilizado, irá abrir a URL dentro da webview interna do app ao invés de chamar um browser externo
+
+        > Recomandamos que você use encode uri na URL para garantir que caracteres especiais sejam lidos corretamente. Exemplo: "https://www.mywebsite.com.br/male/shirts" deve ser passado como "https%3A%2F%2Fwww.mywebsite.com.br%2Fmale%2Fshirts". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+
+        **Exemplos:**
+
+        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
+        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
+
+    ??? note "Abrir Favoritos"
+
+        `prefixo`://account/favorites
+
+        **Onde:**
+
+        `prefixo` = prefixo usado pelo seu app
+
+        **Examplos:**
+
+        - `myapp://account/favorites`
+
+    ??? note "Abrir Meus Pedidos"
+
+        `prefixo`://account/orderlist
+
+        **Onde:**
+
+        `prefixo` = prefixo usado pelo seu app
+
+        **Examplos:**
+
+        - `myapp://account/orderlist`
+
+    ??? note "Abrir Páginas da Conta (Favoritos, Pedidos e outras)"
+
+        As páginas do módulo de conta podem ser abertas usando os enums listados em seu módulo/eitri-app de account. Para saber a lista completa de enums disponíveis para seu app, consulte seu time de desenvolvimento. 
+
+        `prefixo`://account/`page_enum`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `page_enum` = enum listado no seu módulo/eitri-app de account
+
+        **Examplos:**
+
+        - `myapp://account/about_us`
+        - `myapp://account/our_stores`
+        - `myapp://account/policies`
+
+=== "Shopify"
+
+    ??? note "Abrir Produto"
+
+        `prefixo`://product/id/`product_id`
+        <br>or<br>
+        `prefixo`://product/slug/`product_slug`
+
+
+        Onde:
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `product_id` = id do produto à ser aberto (você deve usar o id do produto e não sku ou variação)
+        <br>
+        `product_slug` = slug do produto à ser aberto (você pode obter na url de seu site)
+
+        **Exemplos:**
+
+        - `myapp://product/id/348764`
+        - `myapp://product/slug/altra-lone-peak-9-trail-running-shoe-mens-10595101`
+
+    ??? note "Abrir Vitrine (PLP) (Categorias Vtex / Hotsites Wake)"
+
+        `prefixo`://category/`caminho_da_categoria`**?**filter=`filtros`**&**order=`ordenação`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `caminho_da_categoria` = caminho completo para a categirua (exemplo: female/jeans)
+        <br>
+        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
+
+        **Opções de ordenação:**
+
+        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
+        <br>
+        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
+
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "{"cor": "preta"}" deve ser enviado como "%7B%22cor%22%3A%20%22preta%22%7D". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+
+        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+
+
+        **Exemplos:**
+
+        - `myapp://category/male`
+        - `myapp://category/female/jeans`
+        - `myapp://category/kids/clothes/pants?filters=%7B%22cor%22%3A%20%22preta%22%7D&order=OrderByNameASC`
+        - `myapp://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`    (Wake Commerce)
+
+    ??? note "Abrir Busca"
+
+        `prefixo`://search/`termo_buscado`**?**filter=`filtros`**&**order=`ordenação`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `termo_buscado` = termo(s) que será buscado(s)
+        <br>
+        `filtros` *(opcional)* = filtros para considerar na exibição da vitrine
+        <br>
+        `ordenação` *(opcional)* = ordem para exibição dos itens
+
+        **Opções de ordenação:**
+
+        **OrderByPriceDESC:** **Preço mais ALTO primeiro**
+        <br>
+        **OrderByPriceASC:** **Preço mais BAIXO primeiro**
+        <br>
+        **OrderByTopSaleDESC:** **Mais vendidos primeiro**
+        <br>
+        **OrderByReviewRateDESC:** **Melhores avaliações primeiro**
+        <br>
+        **OrderByNameDESC:** **Ordem alfabética de Z-A**
+        <br>
+        **OrderByNameASC:** **Ordem alfabética de A-Z**
+        <br>
+        **OrderByReleaseDateDESC:** **Mais recentes primeiro**
+        <br>
+        **OrderByBestDiscountDESC:** **Melhores descontos primeiro**
+        <br>
+        **OrderByScoreDESC:** **Melhor pontuação primeiro**
+
+        > ATENÇÃO: Recomendamos que você faça um uri encode nos termos buscados e nos filtros para garantir que os caracteres especiais e espaços serão lidos corretamente. Exemplo: "jeans masculino" deve ser enviado como "jeans%20masculino". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+
+        > INFO: Em apps usando Wake Commerce você pode copiar e colar os filtros de seu website. Examplo: `prefix://category/blusas?filtro=FiltroCor__AZUL&filtro=Tamanho__P`
+
+        **Exemplos:**
+
+        - `myapp://search/shirts`
+        - `myapp://search/leather%20jackets`
+        - `myapp://search/kids%eletronic%20toys?filter=%7B%22age%22%3A%20%2210-12%22%7D&order=OrderByReleaseDateDESC`
+
+    ??? note "Abrir Carrinho"
+
+        `prefixo`://cart/`cart_id`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `cart_id` *(opcional)* = id de um carrinho específico. Quando utilizado, carrega um carrinho específico ao invés do carrinho atual do usuário.
+
+        > ATENÇÃO: Ao usar um cart_id o carrinho atual do usuário poderá ser substituido pelo carrinho que será aberto **SOBRESCREVENDO** os itens anteriores.
+
+        **Exemplos:**
+
+        - `myapp://cart`
+        - `myapp://cart/364265434904`
+
+    ??? note "Abrir Perfil"
+
+        `prefixo`://account
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+
+        **Exemplos:**
+
+        - `myapp://account`
+
+    ??? note "Abrir Home"
+
+        `prefixo`://home
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+
+        **Exemplos:**
+
+        - `myapp://home`
+
+    ??? note "Abrir Browser/URL"
+
+        `prefixo`://webview/inapp/`url`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `url` = endereço a ser aberto
+        <br>
+        `inapp` *(optional)* = se utilizado, irá abrir a URL dentro da webview interna do app ao invés de chamar um browser externo
+
+        > Recomandamos que você use encode uri na URL para garantir que caracteres especiais sejam lidos corretamente. Exemplo: "https://www.mywebsite.com.br/male/shirts" deve ser passado como "https%3A%2F%2Fwww.mywebsite.com.br%2Fmale%2Fshirts". Para encodar conteúdos você pode utilizar uma biblioteca ou website como o [urlencoder.org](https://www.urlencoder.org/pt/){:target="_blank"}
+
+        **Exemplos:**
+
+        - `myapp://webview/https%3A%2F%2Fwww.mywebsite.com.br%2Fterms`
+        - `myapp://webview/inapp/https%3A%2F%2Fwww.mywebsite.com.br%2Fprivacy`
+
+    ??? note "Abrir Favoritos"
+
+        `prefixo`://account/favorites
+
+        **Onde:**
+
+        `prefixo` = prefixo usado pelo seu app
+
+        **Examplos:**
+
+        - `myapp://account/favorites`
+
+    ??? note "Abrir Meus Pedidos"
+
+        `prefixo`://account/orderlist
+
+        **Onde:**
+
+        `prefixo` = prefixo usado pelo seu app
+
+        **Examplos:**
+
+        - `myapp://account/orderlist`
+
+    ??? note "Abrir Páginas da Conta (Favoritos, Pedidos e outras)"
+
+        As páginas do módulo de conta podem ser abertas usando os enums listados em seu módulo/eitri-app de account. Para saber a lista completa de enums disponíveis para seu app, consulte seu time de desenvolvimento. 
+
+        `prefixo`://account/`page_enum`
+
+        **Onde:**
+
+        `prefixo` = prefixo utilizado pelo seu app
+        <br>
+        `page_enum` = enum listado no seu módulo/eitri-app de account
+
+        **Examplos:**
+
+        - `myapp://account/about_us`
+        - `myapp://account/our_stores`
+        - `myapp://account/policies`
 
 
 ## App Link (Android) / Universal Link (iOS)
