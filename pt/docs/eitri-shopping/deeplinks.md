@@ -33,7 +33,7 @@ Deeplinks tradicionais utilizam um protocolo específico para abrir o app no dis
 
 A estrutura dos deeplinks pode variar de acordo com a finalidade, mas de maneira geral ela contem 3 partes:
 
-`prefixo`://`ação`?`params`
+`prefixo`://`ação`?`parametros`
 
 
 ### Ações suportadas por plataforma
