@@ -309,6 +309,14 @@ Ações de deeplinks disponíveis para cada plataforma.
 
         - `myapp://landingpage/ofertasblackfriday`
 
+=== "Vtex + Deco"
+
+    Para apps Vtex com integração com a [Deco](https://www.decocms.com/){:target="_blank"} temos uma integração própria de deeplinks que reflete os recursos e particularidades da gestão do app com o cms da Deco.
+
+    Para consultar os deeplinks disponíveis neste modelo, consulte a documentação de deeplinks da Deco:
+
+    [https://docs.decocms.com/pt/storefront/commerce/vtex/eitri-deeplinks](https://docs.decocms.com/pt/storefront/commerce/vtex/eitri-deeplinks){:target="_blank"}
+
 === "Wake"
 
     ??? note "Abrir Produto"
