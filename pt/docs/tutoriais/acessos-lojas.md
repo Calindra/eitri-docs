@@ -1,4 +1,4 @@
-# Acessos às Lojas
+# Conceder acesso às lojas de apps
 
 Para que a Eitri possa publicar e manter o seu app no **Google Play** e na **App Store**, a sua equipe precisa liberar alguns acessos nas contas de desenvolvedor da sua empresa.
 
