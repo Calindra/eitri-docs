@@ -17,3 +17,4 @@ nav:
     # Deploy
     - CI/CD: ci-cd.md
     - Semantic Release: semantic-release.md
+    - Store Access: store-access.md
