@@ -1,4 +1,4 @@
-# Store Access
+# Grant access to app stores
 
 For Eitri to publish and maintain your app on **Google Play** and the **App Store**, your team needs to grant some access in your company's developer accounts.
 
