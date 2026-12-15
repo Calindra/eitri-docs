@@ -17,4 +17,4 @@ nav:
     # Deploy
     - CI/CD: ci-cd.md
     - Semantic Release: semantic-release.md
-    - Acessos às Lojas: acessos-lojas.md
+    - Conceder acesso às lojas de apps: acessos-lojas.md
